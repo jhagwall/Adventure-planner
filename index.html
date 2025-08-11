@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c320b4b637777d7ab63bb1660640e96a {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+            </style>
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.fullscreen/1.4.2/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.fullscreen/1.4.2/Control.FullScreen.min.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-locatecontrol/0.66.2/L.Control.Locate.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-locatecontrol/0.66.2/L.Control.Locate.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+<div style="position: fixed; bottom: 18px; right: 18px; z-index: 9999; background: white; border-radius: 12px; padding: 10px 12px; box-shadow: 0 10px 25px rgba(0,0,0,.08); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial; font-size: 12px;">
+  <div style="font-weight:800; margin-bottom:6px;">Elevation bands</div>
+  <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#8B0000;margin-right:6px;"></span> ≥3400 m</div>
+  <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#ff0000;margin-right:6px;"></span> 3000–3399 m</div>
+  <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#ffa500;margin-right:6px;"></span> 2700–2999 m</div>
+  <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#ff7f7f;margin-right:6px;"></span> 2500–2699 m</div>
+</div>
+    
+            <div class="folium-map" id="map_c320b4b637777d7ab63bb1660640e96a" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_c320b4b637777d7ab63bb1660640e96a = L.map(
+                "map_c320b4b637777d7ab63bb1660640e96a",
+                {
+                    center: [47.315872222222225, 12.956555555555557],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 8,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+            L.control.scale().addTo(map_c320b4b637777d7ab63bb1660640e96a);
+
+            
+
+        
+    
+            var tile_layer_d03f608c595403eb6df2d5725b5d9bf2 = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u00a9 OpenStreetMap contributors", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_c320b4b637777d7ab63bb1660640e96a);
+        
+    
+            var tile_layer_7598aecb95232e8bc1bce77b0faddcab = L.tileLayer(
+                "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u00a9 OpenTopoMap \u00a9 OpenStreetMap contributors, SRTM", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_c320b4b637777d7ab63bb1660640e96a);
+        
+    
+            var tile_layer_641c2b6d250565a03a050345833732f0 = L.tileLayer(
+                "https://stamen-tiles-{s}.a.ssl.fastly.net/terrain/{z}/{x}/{y}.jpg",
+                {"attribution": "Map tiles by Stamen Design, CC BY 3.0 \u2014 Data \u00a9 OSM", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_c320b4b637777d7ab63bb1660640e96a);
+        
+    
+            var tile_layer_5c20c533145bc011e4187b24ad2b6c7a = L.tileLayer(
+                "https://services.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
+                {"attribution": "Sources: Esri, USGS, NOAA", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 0.7, "subdomains": "abc", "tms": false}
+            ).addTo(map_c320b4b637777d7ab63bb1660640e96a);
+        
+    
+            var tile_layer_39b6f08057977742ae5e9d074ce78e2e = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "Data by \u0026copy; \u003ca href=\"http://openstreetmap.org\"\u003eOpenStreetMap\u003c/a\u003e, under \u003ca href=\"http://www.openstreetmap.org/copyright\"\u003eODbL\u003c/a\u003e.", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_cefc34067ee4bdfc469b06cafe2d5ceb = new L.Control.MiniMap(
+                tile_layer_39b6f08057977742ae5e9d074ce78e2e,
+                {"autoToggleDisplay": false, "centerFixed": false, "collapsedHeight": 25, "collapsedWidth": 25, "height": 150, "minimized": false, "position": "bottomright", "toggleDisplay": true, "width": 150, "zoomAnimation": false, "zoomLevelOffset": -5}
+            );
+            map_c320b4b637777d7ab63bb1660640e96a.addControl(mini_map_cefc34067ee4bdfc469b06cafe2d5ceb);
+        
+    
+            L.control.fullscreen(
+                {"forceSeparateButton": false, "position": "topleft", "title": "Full Screen", "titleCancel": "Exit Full Screen"}
+            ).addTo(map_c320b4b637777d7ab63bb1660640e96a);
+        
+    
+            var measure_control_5a9e3a2e68b368db561b85aa6ea87fa1 = new L.Control.Measure(
+                {"position": "topright", "primaryAreaUnit": "sqmeters", "primaryLengthUnit": "kilometers", "secondaryAreaUnit": "acres", "secondaryLengthUnit": "miles"});
+            map_c320b4b637777d7ab63bb1660640e96a.addControl(measure_control_5a9e3a2e68b368db561b85aa6ea87fa1);
+
+        
+    
+            var locate_control_2fa14d9082a0e22530e804081354b946 = L.control.locate(
+                {}
+            ).addTo(map_c320b4b637777d7ab63bb1660640e96a);
+            
+        
+    
+            var circle_316e6d241c2db1d8e25bed00c7c66564 = L.circle(
+                [47.315872222222225, 12.956555555555557],
+                {"bubblingMouseEvents": true, "color": "#2E7D32", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2E7D32", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 100783.26891263065, "stroke": true, "weight": 2}
+            ).addTo(map_c320b4b637777d7ab63bb1660640e96a);
+        
+    
+            var feature_group_58122d951190688f72b9e8045bce23e0 = L.featureGroup(
+                {}
+            ).addTo(map_c320b4b637777d7ab63bb1660640e96a);
+        
+    
+            var marker_cluster_157081b292cc82d3a8797ea3aa9f549e = L.markerClusterGroup(
+                {}
+            );
+            feature_group_58122d951190688f72b9e8045bce23e0.addLayer(marker_cluster_157081b292cc82d3a8797ea3aa9f549e);
+        
+    
+            var marker_f5c5f131f645a20cd125f2988c4db964 = L.marker(
+                [47.4167, 13.1167],
+                {}
+            ).addTo(marker_cluster_157081b292cc82d3a8797ea3aa9f549e);
+        
+    
+            var icon_c969201c88a0b65dd1c768366e7324f3 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "orange", "prefix": "glyphicon"}
+            );
+            marker_f5c5f131f645a20cd125f2988c4db964.setIcon(icon_c969201c88a0b65dd1c768366e7324f3);
+        
+    
+        var popup_44576147bef6e104ac520444dd4e1c16 = L.popup({"maxWidth": 380});
+
+        
+            var html_b5f5888ff7f1aad399de95c0c34cc5ff = $(`<div id="html_b5f5888ff7f1aad399de95c0c34cc5ff" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Hochkönig,mountain" alt="Hochkönig" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Hochkönig</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">2941 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Hike/Via Ferrata • Non Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Moderate (normal) / Very hard (Königsjodler VF)</li>             <li><b>Time:</b> 10–13h RT (normal)</li>             <li><b>Gear:</b> Hiking; VF set for Königsjodler</li>             <li><b>Notes:</b> Matrashaus hut on the summit; huge plateau views.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Hochkönig%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Hochkönig%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_44576147bef6e104ac520444dd4e1c16.setContent(html_b5f5888ff7f1aad399de95c0c34cc5ff);
+        
+
+        marker_f5c5f131f645a20cd125f2988c4db964.bindPopup(popup_44576147bef6e104ac520444dd4e1c16)
+        ;
+
+        
+    
+    
+            var marker_7543c43d8c38e5b3b3a44754c0151361 = L.marker(
+                [47.6, 13.0167],
+                {}
+            ).addTo(marker_cluster_157081b292cc82d3a8797ea3aa9f549e);
+        
+    
+            var icon_0fd74c981d0fc5d8f03a8981dd0e55c3 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "lightred", "prefix": "glyphicon"}
+            );
+            marker_7543c43d8c38e5b3b3a44754c0151361.setIcon(icon_0fd74c981d0fc5d8f03a8981dd0e55c3);
+        
+    
+        var popup_edc9393a2e8cc34ffbe8c5ee19f34a3c = L.popup({"maxWidth": 380});
+
+        
+            var html_0dcd0b14f96f77dacb5ff36b174d0201 = $(`<div id="html_0dcd0b14f96f77dacb5ff36b174d0201" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Hoher%20Göll,mountain" alt="Hoher Göll" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Hoher Göll</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">2522 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Hike/Scramble • Non Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Moderate–Challenging</li>             <li><b>Time:</b> 6–8h RT</li>             <li><b>Gear:</b> Hiking</li>             <li><b>Notes:</b> Border peak; airy ridge options.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Hoher%20Göll%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Hoher%20Göll%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_edc9393a2e8cc34ffbe8c5ee19f34a3c.setContent(html_0dcd0b14f96f77dacb5ff36b174d0201);
+        
+
+        marker_7543c43d8c38e5b3b3a44754c0151361.bindPopup(popup_edc9393a2e8cc34ffbe8c5ee19f34a3c)
+        ;
+
+        
+    
+    
+            var marker_a4528ec086bbd20a99f5578da34897de = L.marker(
+                [47.483, 12.866],
+                {}
+            ).addTo(marker_cluster_157081b292cc82d3a8797ea3aa9f549e);
+        
+    
+            var icon_f09c9e9f4078042803508c8bf57c8dae = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "lightred", "prefix": "glyphicon"}
+            );
+            marker_a4528ec086bbd20a99f5578da34897de.setIcon(icon_f09c9e9f4078042803508c8bf57c8dae);
+        
+    
+        var popup_77e28d68e90807f9433db414f218344a = L.popup({"maxWidth": 380});
+
+        
+            var html_5ac13bf946ff851ebc52087c55d40cfe = $(`<div id="html_5ac13bf946ff851ebc52087c55d40cfe" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Großer%20Hundstod,mountain" alt="Großer Hundstod" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Großer Hundstod</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">2594 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Hike • Non Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Moderate–Challenging (endurance)</li>             <li><b>Time:</b> 8–11h RT or hut</li>             <li><b>Gear:</b> Hiking; poles useful</li>             <li><b>Notes:</b> Steinernes Meer massif.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Großer%20Hundstod%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Großer%20Hundstod%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_77e28d68e90807f9433db414f218344a.setContent(html_5ac13bf946ff851ebc52087c55d40cfe);
+        
+
+        marker_a4528ec086bbd20a99f5578da34897de.bindPopup(popup_77e28d68e90807f9433db414f218344a)
+        ;
+
+        
+    
+    
+            var marker_616ea8b5f2acbc775ae598fcaace43e9 = L.marker(
+                [47.567, 12.833],
+                {}
+            ).addTo(marker_cluster_157081b292cc82d3a8797ea3aa9f549e);
+        
+    
+            var icon_6867680a234e65ce4248eb2e6538b93e = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "lightred", "prefix": "glyphicon"}
+            );
+            marker_616ea8b5f2acbc775ae598fcaace43e9.setIcon(icon_6867680a234e65ce4248eb2e6538b93e);
+        
+    
+        var popup_cede7034a35959f35fd408382a3dd9af = L.popup({"maxWidth": 380});
+
+        
+            var html_ff90b53fe2580358a9ead35367649cac = $(`<div id="html_ff90b53fe2580358a9ead35367649cac" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Hochkalter,mountain" alt="Hochkalter" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Hochkalter</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">2607 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Hike/Scramble • Non Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Challenging (steep/scree)</li>             <li><b>Time:</b> 8–10h RT</li>             <li><b>Gear:</b> Hiking; helmet recommended</li>             <li><b>Notes:</b> Rugged, wild peak opposite Watzmann.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Hochkalter%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Hochkalter%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_cede7034a35959f35fd408382a3dd9af.setContent(html_ff90b53fe2580358a9ead35367649cac);
+        
+
+        marker_616ea8b5f2acbc775ae598fcaace43e9.bindPopup(popup_cede7034a35959f35fd408382a3dd9af)
+        ;
+
+        
+    
+    
+            var marker_d378fa6cda2bfabcb5139841890135d0 = L.marker(
+                [47.555, 12.9186],
+                {}
+            ).addTo(marker_cluster_157081b292cc82d3a8797ea3aa9f549e);
+        
+    
+            var icon_70c34fcce954815e763b54fdf59e17f7 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "orange", "prefix": "glyphicon"}
+            );
+            marker_d378fa6cda2bfabcb5139841890135d0.setIcon(icon_70c34fcce954815e763b54fdf59e17f7);
+        
+    
+        var popup_ddac4f2690767f81f171a5c43167e02f = L.popup({"maxWidth": 380});
+
+        
+            var html_472c574ea9d901168d41395a657a9622 = $(`<div id="html_472c574ea9d901168d41395a657a9622" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Watzmann%20(Mittelspitze),mountain" alt="Watzmann (Mittelspitze)" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Watzmann (Mittelspitze)</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">2713 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Hike/Scramble • Non Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Challenging (very long; exposure)</li>             <li><b>Time:</b> 8–12h RT (longer for traverse)</li>             <li><b>Gear:</b> Hiking; helmet recommended</li>             <li><b>Notes:</b> Berchtesgaden icon.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Watzmann%20(Mittelspitze)%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Watzmann%20(Mittelspitze)%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_ddac4f2690767f81f171a5c43167e02f.setContent(html_472c574ea9d901168d41395a657a9622);
+        
+
+        marker_d378fa6cda2bfabcb5139841890135d0.bindPopup(popup_ddac4f2690767f81f171a5c43167e02f)
+        ;
+
+        
+    
+    
+            var marker_0c71ab68e0ff7fc4e7a7df54ce31320b = L.marker(
+                [47.2167, 12.75],
+                {}
+            ).addTo(marker_cluster_157081b292cc82d3a8797ea3aa9f549e);
+        
+    
+            var icon_72d13e0743848ef6203b2b1f00142e9f = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_0c71ab68e0ff7fc4e7a7df54ce31320b.setIcon(icon_72d13e0743848ef6203b2b1f00142e9f);
+        
+    
+        var popup_1aaf01d8f7c584a6c87301e8553f0271 = L.popup({"maxWidth": 380});
+
+        
+            var html_6e83ae23a9ec080932750a64e2089ade = $(`<div id="html_6e83ae23a9ec080932750a64e2089ade" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Kitzsteinhorn,mountain" alt="Kitzsteinhorn" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Kitzsteinhorn</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">3203 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Hike/Alpine • Non Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Moderate (with lifts)</li>             <li><b>Time:</b> 3–6h</li>             <li><b>Gear:</b> Hiking; microspikes early season</li>             <li><b>Notes:</b> High-alpine terrain; lift assist.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Kitzsteinhorn%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Kitzsteinhorn%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_1aaf01d8f7c584a6c87301e8553f0271.setContent(html_6e83ae23a9ec080932750a64e2089ade);
+        
+
+        marker_0c71ab68e0ff7fc4e7a7df54ce31320b.bindPopup(popup_1aaf01d8f7c584a6c87301e8553f0271)
+        ;
+
+        
+    
+    
+            var marker_cfb77346f2a2030197e173ed068fd3b5 = L.marker(
+                [47.083, 12.952],
+                {}
+            ).addTo(marker_cluster_157081b292cc82d3a8797ea3aa9f549e);
+        
+    
+            var icon_6c718b8feac2950092a9a1d4eb4657b6 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_cfb77346f2a2030197e173ed068fd3b5.setIcon(icon_6c718b8feac2950092a9a1d4eb4657b6);
+        
+    
+        var popup_da03c3b4d9fb0032a26e4ffda29ec7f0 = L.popup({"maxWidth": 380});
+
+        
+            var html_a0e09615471c1c3560f038d40fadc329 = $(`<div id="html_a0e09615471c1c3560f038d40fadc329" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Schareck,mountain" alt="Schareck" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Schareck</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">3123 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Hike/Alpine • Non Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Moderate–Challenging</li>             <li><b>Time:</b> 5–7h (shorter with lifts)</li>             <li><b>Gear:</b> Hiking</li>             <li><b>Notes:</b> Views to Rauris & Mölltal.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Schareck%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Schareck%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_da03c3b4d9fb0032a26e4ffda29ec7f0.setContent(html_a0e09615471c1c3560f038d40fadc329);
+        
+
+        marker_cfb77346f2a2030197e173ed068fd3b5.bindPopup(popup_da03c3b4d9fb0032a26e4ffda29ec7f0)
+        ;
+
+        
+    
+    
+            var marker_328dae08301aa4b16bceec83a1d6a75a = L.marker(
+                [47.05, 12.95],
+                {}
+            ).addTo(marker_cluster_157081b292cc82d3a8797ea3aa9f549e);
+        
+    
+            var icon_e023be0cbe63e8101cc9f7b8f1efd942 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_328dae08301aa4b16bceec83a1d6a75a.setIcon(icon_e023be0cbe63e8101cc9f7b8f1efd942);
+        
+    
+        var popup_ae1892fd3f47f83afbddda68a03e0bda = L.popup({"maxWidth": 380});
+
+        
+            var html_f64c4d7415fd18efa3a434f96c4773a1 = $(`<div id="html_f64c4d7415fd18efa3a434f96c4773a1" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Hoher%20Sonnblick,mountain" alt="Hoher Sonnblick" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Hoher Sonnblick</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">3106 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Hike/Alpine • Non Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Moderate–Challenging</li>             <li><b>Time:</b> 6–9h RT</li>             <li><b>Gear:</b> Hiking; possible snow patches</li>             <li><b>Notes:</b> Summit observatory.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Hoher%20Sonnblick%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Hoher%20Sonnblick%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_ae1892fd3f47f83afbddda68a03e0bda.setContent(html_f64c4d7415fd18efa3a434f96c4773a1);
+        
+
+        marker_328dae08301aa4b16bceec83a1d6a75a.bindPopup(popup_ae1892fd3f47f83afbddda68a03e0bda)
+        ;
+
+        
+    
+    
+            var marker_2315566a15677d7f60b7c244db2f5cc8 = L.marker(
+                [46.9833, 13.2167],
+                {}
+            ).addTo(marker_cluster_157081b292cc82d3a8797ea3aa9f549e);
+        
+    
+            var icon_2ed986da0ae9bb82330bb24725aa9c40 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_2315566a15677d7f60b7c244db2f5cc8.setIcon(icon_2ed986da0ae9bb82330bb24725aa9c40);
+        
+    
+        var popup_437c24259f3d8bb729b81d45942b7539 = L.popup({"maxWidth": 380});
+
+        
+            var html_df95d66b5088d3d43400ccaff564eb5f = $(`<div id="html_df95d66b5088d3d43400ccaff564eb5f" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Ankogel,mountain" alt="Ankogel" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Ankogel</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">3252 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Hike/Alpine • Non Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Moderate–Challenging</li>             <li><b>Time:</b> 4–6h from top station</li>             <li><b>Gear:</b> Hiking; early-season traction</li>             <li><b>Notes:</b> Cable car helps approach.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Ankogel%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Ankogel%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_437c24259f3d8bb729b81d45942b7539.setContent(html_df95d66b5088d3d43400ccaff564eb5f);
+        
+
+        marker_2315566a15677d7f60b7c244db2f5cc8.bindPopup(popup_437c24259f3d8bb729b81d45942b7539)
+        ;
+
+        
+    
+    
+            var marker_5fb33c8cd31486fea99a2ab6478ae323 = L.marker(
+                [47.0667, 12.95],
+                {}
+            ).addTo(marker_cluster_157081b292cc82d3a8797ea3aa9f549e);
+        
+    
+            var icon_374abaf17e9e98ddd3718f04da8d7b6e = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_5fb33c8cd31486fea99a2ab6478ae323.setIcon(icon_374abaf17e9e98ddd3718f04da8d7b6e);
+        
+    
+        var popup_2e0c0ae491c8bc573b73546fe7e71ab2 = L.popup({"maxWidth": 380});
+
+        
+            var html_3f02954a323705e6d05aa9eb9f88100a = $(`<div id="html_3f02954a323705e6d05aa9eb9f88100a" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Hocharn,mountain" alt="Hocharn" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Hocharn</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">3254 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Hike/Alpine • Non Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Challenging (long)</li>             <li><b>Time:</b> 8–10h RT</li>             <li><b>Gear:</b> Hiking; early-season snow gear</li>             <li><b>Notes:</b> Big Goldberg Group day.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Hocharn%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Hocharn%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_2e0c0ae491c8bc573b73546fe7e71ab2.setContent(html_3f02954a323705e6d05aa9eb9f88100a);
+        
+
+        marker_5fb33c8cd31486fea99a2ab6478ae323.bindPopup(popup_2e0c0ae491c8bc573b73546fe7e71ab2)
+        ;
+
+        
+    
+    
+            var marker_3a1b4fc6bf0fc792dd61f6fcd0773089 = L.marker(
+                [47.7, 14.02],
+                {}
+            ).addTo(marker_cluster_157081b292cc82d3a8797ea3aa9f549e);
+        
+    
+            var icon_a57d02c429df13d74d99089f7b485a85 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "lightred", "prefix": "glyphicon"}
+            );
+            marker_3a1b4fc6bf0fc792dd61f6fcd0773089.setIcon(icon_a57d02c429df13d74d99089f7b485a85);
+        
+    
+        var popup_e10b4301cdf3804bb3e3c3756b64cd4a = L.popup({"maxWidth": 380});
+
+        
+            var html_63478540f434073271ae483556e237fd = $(`<div id="html_63478540f434073271ae483556e237fd" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Großer%20Priel,mountain" alt="Großer Priel" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Großer Priel</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">2515 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Hike • Non Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Moderate–Challenging (long)</li>             <li><b>Time:</b> 8–11h RT or hut</li>             <li><b>Gear:</b> Hiking</li>             <li><b>Notes:</b> Highest of Totes Gebirge.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Großer%20Priel%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Großer%20Priel%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_e10b4301cdf3804bb3e3c3756b64cd4a.setContent(html_63478540f434073271ae483556e237fd);
+        
+
+        marker_3a1b4fc6bf0fc792dd61f6fcd0773089.bindPopup(popup_e10b4301cdf3804bb3e3c3756b64cd4a)
+        ;
+
+        
+    
+    
+            var marker_3a2c82931a9fb75a4644c6e773e41d54 = L.marker(
+                [47.522, 12.693],
+                {}
+            ).addTo(marker_cluster_157081b292cc82d3a8797ea3aa9f549e);
+        
+    
+            var icon_e6167577b1e4a26ed843ed354fac0f55 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "lightred", "prefix": "glyphicon"}
+            );
+            marker_3a2c82931a9fb75a4644c6e773e41d54.setIcon(icon_e6167577b1e4a26ed843ed354fac0f55);
+        
+    
+        var popup_a8e20dd2cb7c9668fc766e974279aade = L.popup({"maxWidth": 380});
+
+        
+            var html_59c399c4ded9df5c657f8f5a73f15ab5 = $(`<div id="html_59c399c4ded9df5c657f8f5a73f15ab5" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Mitterhorn%20(Loferer),mountain" alt="Mitterhorn (Loferer)" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Mitterhorn (Loferer)</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">2506 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Hike/Scramble • Non Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Moderate–Challenging</li>             <li><b>Time:</b> 6–9h RT</li>             <li><b>Gear:</b> Hiking</li>             <li><b>Notes:</b> Classic Loferer summit day.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Mitterhorn%20(Loferer)%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Mitterhorn%20(Loferer)%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_a8e20dd2cb7c9668fc766e974279aade.setContent(html_59c399c4ded9df5c657f8f5a73f15ab5);
+        
+
+        marker_3a2c82931a9fb75a4644c6e773e41d54.bindPopup(popup_a8e20dd2cb7c9668fc766e974279aade)
+        ;
+
+        
+    
+    
+            var marker_c3cb6566c753336762976b74839493b0 = L.marker(
+                [47.443, 12.752],
+                {}
+            ).addTo(marker_cluster_157081b292cc82d3a8797ea3aa9f549e);
+        
+    
+            var icon_7c657780a99e2f08fdaa23ee54f4016e = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "lightred", "prefix": "glyphicon"}
+            );
+            marker_c3cb6566c753336762976b74839493b0.setIcon(icon_7c657780a99e2f08fdaa23ee54f4016e);
+        
+    
+        var popup_25c7b3dccfb5b960c5a3ad5d9ed82ce9 = L.popup({"maxWidth": 380});
+
+        
+            var html_37ae7677e59e558088ba9676da198a8e = $(`<div id="html_37ae7677e59e558088ba9676da198a8e" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Birnhorn%20(Leoganger),mountain" alt="Birnhorn (Leoganger)" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Birnhorn (Leoganger)</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">2634 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Hike/Scramble • Non Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Challenging (exposed parts)</li>             <li><b>Time:</b> 8–10h RT</li>             <li><b>Gear:</b> Hiking; surefootedness</li>             <li><b>Notes:</b> Dominant Leoganger peak.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Birnhorn%20(Leoganger)%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Birnhorn%20(Leoganger)%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_25c7b3dccfb5b960c5a3ad5d9ed82ce9.setContent(html_37ae7677e59e558088ba9676da198a8e);
+        
+
+        marker_c3cb6566c753336762976b74839493b0.bindPopup(popup_25c7b3dccfb5b960c5a3ad5d9ed82ce9)
+        ;
+
+        
+    
+    
+            var feature_group_d59a6a5c98eed82d27a1c3afb7419082 = L.featureGroup(
+                {}
+            ).addTo(map_c320b4b637777d7ab63bb1660640e96a);
+        
+    
+            var marker_cluster_1b8dd3f9db3a12191f753db6059bee61 = L.markerClusterGroup(
+                {}
+            );
+            feature_group_d59a6a5c98eed82d27a1c3afb7419082.addLayer(marker_cluster_1b8dd3f9db3a12191f753db6059bee61);
+        
+    
+            var marker_0f45c94c248feb21a380f7a922da613d = L.marker(
+                [47.47, 13.6],
+                {}
+            ).addTo(marker_cluster_1b8dd3f9db3a12191f753db6059bee61);
+        
+    
+            var icon_efdc86044772a3d459a11f3edcb7697d = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "orange", "prefix": "glyphicon"}
+            );
+            marker_0f45c94c248feb21a380f7a922da613d.setIcon(icon_efdc86044772a3d459a11f3edcb7697d);
+        
+    
+        var popup_79b7e054788115b9ab0e4cfa8597ae73 = L.popup({"maxWidth": 380});
+
+        
+            var html_3a3bb985d0978d4f2dc9cddefb4e5bb8 = $(`<div id="html_3a3bb985d0978d4f2dc9cddefb4e5bb8" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Dachstein,mountain" alt="Dachstein" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Dachstein</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">2995 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Glacier/Via Ferrata • Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Challenging</li>             <li><b>Time:</b> 6–9h depending on lifts/route</li>             <li><b>Gear:</b> Crampons/rope on glacier; VF set for ferrata</li>             <li><b>Notes:</b> Ramsau cable car; iconic skywalk.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Dachstein%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Dachstein%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_79b7e054788115b9ab0e4cfa8597ae73.setContent(html_3a3bb985d0978d4f2dc9cddefb4e5bb8);
+        
+
+        marker_0f45c94c248feb21a380f7a922da613d.bindPopup(popup_79b7e054788115b9ab0e4cfa8597ae73)
+        ;
+
+        
+    
+    
+            var marker_b29fa586c087f9c1dfd65c4ed446538b = L.marker(
+                [47.0833, 12.3333],
+                {}
+            ).addTo(marker_cluster_1b8dd3f9db3a12191f753db6059bee61);
+        
+    
+            var icon_c84fa07b598ac0a30a1682bc5e934838 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "darkred", "prefix": "glyphicon"}
+            );
+            marker_b29fa586c087f9c1dfd65c4ed446538b.setIcon(icon_c84fa07b598ac0a30a1682bc5e934838);
+        
+    
+        var popup_4dbbee4ae2653257c61955ac9ddd23be = L.popup({"maxWidth": 380});
+
+        
+            var html_d61675b19b1174ac88611a84ab350bb4 = $(`<div id="html_d61675b19b1174ac88611a84ab350bb4" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Grossvenediger,mountain" alt="Grossvenediger" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Grossvenediger</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">3657 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Glacier • Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Challenging (glacier)</li>             <li><b>Time:</b> 2 days via huts</li>             <li><b>Gear:</b> Mountaineering gear; guide recommended</li>             <li><b>Notes:</b> Classic glacier ascent.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Grossvenediger%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Grossvenediger%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_4dbbee4ae2653257c61955ac9ddd23be.setContent(html_d61675b19b1174ac88611a84ab350bb4);
+        
+
+        marker_b29fa586c087f9c1dfd65c4ed446538b.bindPopup(popup_4dbbee4ae2653257c61955ac9ddd23be)
+        ;
+
+        
+    
+    
+            var marker_2bd89139bf483ad99fd4e8403b4da327 = L.marker(
+                [47.15, 12.75],
+                {}
+            ).addTo(marker_cluster_1b8dd3f9db3a12191f753db6059bee61);
+        
+    
+            var icon_062ee686a7c49f25958b7875030b6820 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "darkred", "prefix": "glyphicon"}
+            );
+            marker_2bd89139bf483ad99fd4e8403b4da327.setIcon(icon_062ee686a7c49f25958b7875030b6820);
+        
+    
+        var popup_cb2a4055e8e57c16160b95ae1efabe88 = L.popup({"maxWidth": 380});
+
+        
+            var html_d5fe157e288cdcd11df8c2fb639b45de = $(`<div id="html_d5fe157e288cdcd11df8c2fb639b45de" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Großes%20Wiesbachhorn,mountain" alt="Großes Wiesbachhorn" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Großes Wiesbachhorn</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">3564 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Glacier/Rock • Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Challenging</li>             <li><b>Time:</b> Often 2 days via Heinrich-Schwaiger-Haus</li>             <li><b>Gear:</b> Mountaineering gear</li>             <li><b>Notes:</b> Prominent giant above Kaprun.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Großes%20Wiesbachhorn%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Großes%20Wiesbachhorn%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_cb2a4055e8e57c16160b95ae1efabe88.setContent(html_d5fe157e288cdcd11df8c2fb639b45de);
+        
+
+        marker_2bd89139bf483ad99fd4e8403b4da327.bindPopup(popup_cb2a4055e8e57c16160b95ae1efabe88)
+        ;
+
+        
+    
+    
+            var marker_100dccfd75983e9258dbe064a7ea3804 = L.marker(
+                [47.08, 12.7],
+                {}
+            ).addTo(marker_cluster_1b8dd3f9db3a12191f753db6059bee61);
+        
+    
+            var icon_183a2e8e045b65c73bad4c28c9c82d5a = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "darkred", "prefix": "glyphicon"}
+            );
+            marker_100dccfd75983e9258dbe064a7ea3804.setIcon(icon_183a2e8e045b65c73bad4c28c9c82d5a);
+        
+    
+        var popup_3942d2cbb810fb2ed3e5042971c325f9 = L.popup({"maxWidth": 380});
+
+        
+            var html_4afd7ed33507358892d2715c59114da1 = $(`<div id="html_4afd7ed33507358892d2715c59114da1" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Johannisberg,mountain" alt="Johannisberg" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Johannisberg</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">3453 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">Glacier • Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Challenging</li>             <li><b>Time:</b> Full day or overnight via Oberwalderhütte</li>             <li><b>Gear:</b> Mountaineering gear</li>             <li><b>Notes:</b> Near Großglockner road.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Johannisberg%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Johannisberg%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_3942d2cbb810fb2ed3e5042971c325f9.setContent(html_4afd7ed33507358892d2715c59114da1);
+        
+
+        marker_100dccfd75983e9258dbe064a7ea3804.bindPopup(popup_3942d2cbb810fb2ed3e5042971c325f9)
+        ;
+
+        
+    
+    
+            var marker_5235c45482ef2144259da0189c4c00c2 = L.marker(
+                [47.216, 12.8],
+                {}
+            ).addTo(marker_cluster_1b8dd3f9db3a12191f753db6059bee61);
+        
+    
+            var icon_e53dc2c461f1576573ba79620dd5d038 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "glyphicon-flag", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_5235c45482ef2144259da0189c4c00c2.setIcon(icon_e53dc2c461f1576573ba79620dd5d038);
+        
+    
+        var popup_389edb8f6626e8a71514fdb7f094ac6a = L.popup({"maxWidth": 380});
+
+        
+            var html_dd40823794490e9e9bc842baadebbf1a = $(`<div id="html_dd40823794490e9e9bc842baadebbf1a" style="width: 100.0%; height: 100.0%;">     <div style="font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; border-radius:14px; padding:12px; line-height:1.35; box-shadow: 0 0 0 1px #e5e7eb; max-width:340px;">         <img src="https://source.unsplash.com/160x100/?Hoher%20Tenn,mountain" alt="Hoher Tenn" style="width:100%; height:auto; border-radius:10px; margin-bottom:8px;" />         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">             <div style="font-weight:800; font-size:15px;">Hoher Tenn</div>             <div style="font-size:12px; padding:3px 8px; border-radius:999px; background:#f1f5f9;">3368 m</div>         </div>         <div style="font-size:12px; opacity:.85; margin-bottom:6px;">High-Alpine • Glacier</div>         <ul style="margin:0; padding-left:16px; font-size:12px;">             <li><b>Difficulty:</b> Challenging (endurance)</li>             <li><b>Time:</b> 8–12h or 2 days</li>             <li><b>Gear:</b> High-alpine gear if icy</li>             <li><b>Notes:</b> Dominant peak above Fusch.</li>         </ul>         <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">             <a href="https://www.google.com/maps/search/?api=1&query=Hoher%20Tenn%20trailhead" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#111827; color:white;">Open in Maps</a>             <a href="https://www.google.com/search?q=Hoher%20Tenn%20route%20guide" target="_blank" style="text-decoration:none; font-size:12px; padding:6px 10px; border-radius:10px; background:#e5e7eb; color:#111827;">Route search</a>         </div>     </div>     </div>`)[0];
+            popup_389edb8f6626e8a71514fdb7f094ac6a.setContent(html_dd40823794490e9e9bc842baadebbf1a);
+        
+
+        marker_5235c45482ef2144259da0189c4c00c2.bindPopup(popup_389edb8f6626e8a71514fdb7f094ac6a)
+        ;
+
+        
+    
+    
+            var feature_group_67410b7eea288e7bb71bed1e82c92c80 = L.featureGroup(
+                {}
+            ).addTo(map_c320b4b637777d7ab63bb1660640e96a);
+        
+    
+            var marker_cluster_30ec5d85c8fafaa82b833b2e42c320c7 = L.markerClusterGroup(
+                {}
+            );
+            feature_group_67410b7eea288e7bb71bed1e82c92c80.addLayer(marker_cluster_30ec5d85c8fafaa82b833b2e42c320c7);
+        
+    
+            map_c320b4b637777d7ab63bb1660640e96a.fitBounds(
+                [[46.9833, 12.3333], [47.7, 14.02]],
+                {"padding": [20, 20]}
+            );
+        
+    
+            var layer_control_7916de36d6e828dcb32fdf6f2352d33f = {
+                base_layers : {
+                    "OpenStreetMap" : tile_layer_d03f608c595403eb6df2d5725b5d9bf2,
+                    "OpenTopoMap (height)" : tile_layer_7598aecb95232e8bc1bce77b0faddcab,
+                    "Stamen Terrain" : tile_layer_641c2b6d250565a03a050345833732f0,
+                },
+                overlays :  {
+                    "Hillshade overlay" : tile_layer_5c20c533145bc011e4187b24ad2b6c7a,
+                    "Non\u2011glacier hikes (\u22652500 m)" : feature_group_58122d951190688f72b9e8045bce23e0,
+                    "Glacier/alpine climbs" : feature_group_d59a6a5c98eed82d27a1c3afb7419082,
+                    "Other classics (\u003c2500 m)" : feature_group_67410b7eea288e7bb71bed1e82c92c80,
+                },
+            };
+            L.control.layers(
+                layer_control_7916de36d6e828dcb32fdf6f2352d33f.base_layers,
+                layer_control_7916de36d6e828dcb32fdf6f2352d33f.overlays,
+                {"autoZIndex": true, "collapsed": false, "position": "topright"}
+            ).addTo(map_c320b4b637777d7ab63bb1660640e96a);
+            tile_layer_7598aecb95232e8bc1bce77b0faddcab.remove();
+            tile_layer_641c2b6d250565a03a050345833732f0.remove();
+            feature_group_67410b7eea288e7bb71bed1e82c92c80.remove();
+        
+</script>
+</html>
